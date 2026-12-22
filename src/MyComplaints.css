@@ -1,0 +1,136 @@
+
+.complaints-page {
+  flex: 1;
+  padding: 90px 40px;
+  background-color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  min-width: 0;
+}
+
+.complaints-page h1 {
+  font-size: 46px;
+  font-weight: 700;
+  margin: 0 0 40px;
+  color: #000000;
+}
+
+.complaints-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.filter-container {
+  position: relative;
+}
+
+.filter-button {
+  width: 140px;
+  height: 48px;
+  border: 1px solid #008dcc;
+  border-radius: 25px;
+  background: white;
+  color: #008dcc;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.filter-arrow {
+  font-size: 28px;
+}
+
+.filter-menu {
+  position: absolute;
+  top: 48px;
+  left: 0;
+  width: 185px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.filter-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 15px;
+  border: none;
+  background: white;
+  text-align: left;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.filter-menu button:hover {
+  background-color: #f0f0f5;
+}
+
+.add-complaint {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #008dcc;
+  border-radius: 50%;
+  background: white;
+  color: #008dcc;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.complaints-list {
+  width: 100%;
+}
+
+.complaint-row {
+  display: grid;
+  grid-template-columns: 110px 110px 140px minmax(180px, 1fr) 110px 35px;
+  align-items: center;
+  gap: 20px;
+  min-height: 88px;
+  padding: 0 5px;
+  border-bottom: 1px solid #d9e0e8;
+  color: #263238;
+  font-size: 14px;
+}
+
+.complaint-description {
+  line-height: 1.5;
+}
+
+.status {
+  display: inline-block;
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background-color: #ffb8b8;
+  color: #9b0000;
+}
+
+.status.in-progress {
+  background-color: #fff0bd;
+  color: #856000;
+}
+
+.status.completed {
+  background-color: #b4ffb8;
+  color: #145c19;
+}
+
+.view-complaint {
+  border: none;
+  background: transparent;
+  color: #008dcc;
+  font-size: 42px;
+  cursor: pointer;
+  line-height: 1;
+}

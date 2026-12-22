@@ -10,13 +10,12 @@ export function Sidebar(){
  {/*navigation section*/}
 
 <div>
- <nav className="sidebar-nav" >
- <a href="#">Home</a>
- <a href="#">Issue a complaint</a>
- <a href="#">My complaints</a>
- <a href="#">Settings</a>
- 
-    </nav>
+<nav className="sidebar-nav">
+  <a href="/">Home</a>
+  <a href="/issue-complaint">Issue a complaint</a>
+  <a href="/my-complaints">My complaints</a>
+  <a href="/settings">Settings</a>
+</nav>
     </div>
 </aside>
 
