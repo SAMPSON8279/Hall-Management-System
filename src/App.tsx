@@ -7,7 +7,7 @@ import {Sidebar} from "./components/sidebar"
 import {Dashboard} from './components/dashboard'
 import { MyComplaints } from './MyComplaints';
 import { IssueComplaint } from './components/IssueComplaint';
-
+import { Topbar } from './components/Topbar';
 
 
 function App() {
@@ -15,15 +15,16 @@ function App() {
 
   return (
     <>
+    <main>
+  <Topbar />
+
+  {/* Your page content goes here */}
+</main>
+
       <Sidebar />
 
-      {path === '/issue-complaint' ? (
-        <IssueComplaint />
-      ) : path === '/my-complaints' ? (
-        <MyComplaints />
-      ) : (
-        <Dashboard />
-      )}
+
+    
     </>
   );
 }
