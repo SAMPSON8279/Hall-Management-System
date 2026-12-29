@@ -1,40 +1,35 @@
+
 import './ComplaintInformation.css';
-import { Info, Images, Check } from 'lucide-react';
+import { Info, Images, Check, ChartNoAxesColumnIncreasing } from 'lucide-react';
 
 export function ComplaintInformation() {
- 
-const progressSteps = [
-  {
-    title: 'Complaint Submitted',
-    date: '12 Jan 2026 • 9:30 AM',
-    status: 'completed'
-  },
-  {
-    title: 'Complaint Received',
-    date: '12 Jan 2026 • 10:00 AM',
-    status: 'completed'
-  },
-  {
-    title: 'Assigned to Maintenance Team',
-    date: '13 Jan 2026 • 8:30 AM',
-    status: 'completed'
-  },
-  {
-    title: 'Currently Being Worked On',
-    date: '14 Jan 2026 • 2:15 PM',
-    status: 'current'
-  },
-  {
-    title: 'Issue Resolved',
-    date: 'Awaiting completion',
-    status: 'upcoming'
-  }
-];
-
+  const progressSteps = [
+    {
+      title: 'Complaint Submitted',
+      date: '12 Jan 2026 • 9:30 AM'
+    },
+    {
+      title: 'Complaint Received',
+      date: '12 Jan 2026 • 10:00 AM'
+    },
+    {
+      title: 'Assigned to Maintenance Team',
+      date: '13 Jan 2026 • 8:30 AM'
+    },
+    {
+      title: 'Currently Being Worked On',
+      date: '14 Jan 2026 • 2:15 PM'
+    },
+    {
+      title: 'Issue Resolved',
+      date: 'Completed'
+    }
+  ];
 
   return (
     <div className="complaint-information">
 
+      {/* LEFT SIDE */}
       <div className="complaint-content">
 
         <div className="description-section">
@@ -64,37 +59,34 @@ const progressSteps = [
 
       </div>
 
-    <h3>Progress Timeline</h3>
+      {/* RIGHT SIDE */}
+      <div className="progress-card">
 
-  <div className="progress-list">
-    {progressSteps.map((step, index) => (
-      <div
-        className={`progress-item ${step.status}`}
-        key={step.title}
-      >
-        <div className="progress-marker">
-          {step.status === 'completed' && <Check size={17} />}
-          {step.status === 'current' && (
-            <span className="current-dot"></span>
-          )}
+        <div className="progress-heading">
+          <ChartNoAxesColumnIncreasing size={22} />
+          <h3>Progress Timeline</h3>
         </div>
 
-        <div className="progress-text">
-          <div className="progress-title-row">
-            <strong>{step.title}</strong>
+        <div className="progress-list">
 
-            {step.status === 'current' && (
-              <span className="progress-badge">In Progress</span>
-            )}
-          </div>
+          {progressSteps.map((step) => (
+            <div className="progress-item completed" key={step.title}>
 
-          <p>{step.date}</p>
+              <div className="progress-marker">
+                <Check size={17} />
+              </div>
+
+              <div className="progress-text">
+                <strong>{step.title}</strong>
+                <p>{step.date}</p>
+              </div>
+
+            </div>
+          ))}
+
         </div>
       </div>
-    ))}
-  </div>
-</div>
 
-    
+    </div>
   );
 }

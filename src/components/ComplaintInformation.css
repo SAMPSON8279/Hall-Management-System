@@ -1,6 +1,6 @@
 .complaint-information {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(350px, 1fr);
+grid-template-columns: 1.4fr 0.9fr;
   gap: 30px;
   padding: 25px 27px;
   background: white;
@@ -54,14 +54,22 @@
   background: #f3f6ff;
   border: 1px solid #e0e9ff;
   border-radius: 14px;
-  padding: 22px 18px;
+  padding: 18px 16px;
   min-width: 0;
+  width: 100%;
 }
 
-.progress-card h3 {
-  margin: 0 0 22px;
+.progress-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #10265a;
-  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.progress-heading h3 {
+  margin: 0;
+  font-size: 17px;
 }
 
 .progress-list {
@@ -72,94 +80,50 @@
 .progress-item {
   display: flex;
   align-items: flex-start;
-  gap: 15px;
+  gap: 12px;
   position: relative;
-  padding: 10px;
-  min-height: 68px;
-  border-radius: 10px;
+  padding: 6px 5px;
+  min-height: 57px;
 }
 
-/* The vertical connecting line */
 .progress-item:not(:last-child)::before {
   content: '';
   position: absolute;
-  left: 25px;
-  top: 35px;
-  height: 48px;
-  width: 4px;
-  background: #2164df;
+  left: 17px;
+  top: 32px;
+  height: 30px;
+  width: 3px;
+  background: #168f60;
+  transform: translateX(-50%);
 }
-
 .progress-marker {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   z-index: 1;
+  background: #168f60 !important;
+  color: white !important;
 }
 
-.progress-item.completed .progress-marker {
-  background: #2164df;
-  color: white;
-}
-
-.progress-item.current .progress-marker {
-  background: white;
-  border: 5px solid #2164df;
-}
-
-.current-dot {
-  width: 8px;
-  height: 8px;
-  background: #2164df;
-  border-radius: 50%;
-}
-
-.progress-item.upcoming .progress-marker {
-  background: white;
-  border: 5px solid #b8bdc9;
-}
-
-.progress-text {
-  flex: 1;
-  min-width: 0;
-}
-
-.progress-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.progress-marker svg {
+  color: white !important;
+  stroke: white !important;
+  width: 15px;
+  height: 15px;
 }
 
 .progress-text strong {
   color: #10265a;
-  font-size: 14px;
-}
-
-.progress-text p {
-  margin: 5px 0 0;
-  color: #53617f;
   font-size: 13px;
 }
 
-.progress-item.current {
-  background: #dce8ff;
-}
-
-.progress-item.upcoming .progress-text strong {
-  color: #737b8e;
-}
-
-.progress-badge {
-  background: #168f60;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 20px;
+.progress-text p {
+  margin: 4px 0 0;
+  color: #53617f;
   font-size: 12px;
-  white-space: nowrap;
 }
