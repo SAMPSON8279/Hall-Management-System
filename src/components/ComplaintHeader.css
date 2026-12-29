@@ -1,0 +1,68 @@
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 25px 0 10px 25px;
+  color: #393052;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.complaint-card {
+  background: white;
+  border: 1px solid #e8e3ed;
+  border-radius: 13px;
+  padding: 25px 27px;
+}
+
+.complaint-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e8e3ed;
+}
+
+.complaint-number {
+  color: #634b91;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.complaint-title {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 7px;
+}
+
+.complaint-title h2 {
+  margin: 0;
+  color: #272330;
+  font-size: 27px;
+}
+
+.complaint-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #493b69;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: #493b69;
+  font-weight: 600;
+}
+
+.resolved-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #e8f5ec;
+  color: #24643b;
+  border-radius: 12px;
+  padding: 11px 17px;
+  min-width: 115px;
+  font-weight: 600;
+}

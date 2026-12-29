@@ -43,6 +43,11 @@
   column-gap: 48px;
   row-gap: 30px;
   align-items: start;
+  height: auto;
+  min-height: unset;
+  margin-bottom: 0;
+  padding-bottom: 20px;
+
 }
 
 .form-fields {

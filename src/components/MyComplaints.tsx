@@ -108,7 +108,14 @@ export function MyComplaints() {
               {complaint.status}
             </span>
 
-            <button className="view-complaint">›</button>
+            <button
+  className="view-complaint"
+  onClick={() => {
+    window.location.href = `/complaint-details?id=${complaint.id}`;
+  }}
+>
+  ›
+</button>
 
           </div>
         ))}

@@ -1,0 +1,131 @@
+
+.complaints-page {
+  width: 100%;
+  padding: 20px 10px;
+  box-sizing: border-box;
+}
+
+.complaints-page h1 {
+  color: #24183d;
+  font-size: 25px;
+  margin: 10px 0 25px;
+}
+
+.complaints-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.filter-container {
+  position: relative;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 10px 18px;
+  background: white;
+  border: 1px solid #e5e0ec;
+  border-radius: 8px;
+  color: #393052;
+  cursor: pointer;
+}
+
+.filter-arrow {
+  font-size: 18px;
+}
+
+.filter-menu {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  z-index: 10;
+  width: 160px;
+  background: white;
+  border: 1px solid #e5e0ec;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.filter-menu button {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  text-align: left;
+  border: none;
+  background: white;
+  cursor: pointer;
+  color: #393052;
+}
+
+.filter-menu button:hover {
+  background: #f2eef8;
+}
+
+.add-complaint {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 9px;
+  background: #35245c;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.complaints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.complaint-row {
+  display: grid;
+  grid-template-columns: 100px 100px 110px minmax(150px, 1fr) 110px 35px;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #eeeaf3;
+  border-radius: 10px;
+  color: #514767;
+  font-size: 13px;
+}
+
+.complaint-description {
+  color: #77717f;
+}
+
+.status {
+  padding: 7px 10px;
+  text-align: center;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #fff2d8;
+  color: #a56b00;
+}
+
+.status.in-progress {
+  background: #e8efff;
+  color: #3159a5;
+}
+
+.status.completed {
+  background: #e5f5e9;
+  color: #287342;
+}
+
+.view-complaint {
+  border: none;
+  background: transparent;
+  color: #49346e;
+  font-size: 25px;
+  cursor: pointer;
+}
