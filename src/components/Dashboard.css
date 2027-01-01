@@ -353,3 +353,17 @@
   color: #604b82;
   font-weight: 600;
 }
+
+.calendar-days .has-event {
+  border: 2px solid #604b82;
+  font-weight: 700;
+}
+
+.selected-event {
+  margin-top: 8px;
+  padding: 10px;
+  background: #f3eff8;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #604b82;
+}

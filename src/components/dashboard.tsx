@@ -99,6 +99,35 @@ const isToday = (day: number) => {
   );
 };
 
+const maintenanceEvents = [
+  {
+    title: 'Hallway repair scheduled',
+    date: new Date(2025, 11, 24)
+  },
+  {
+    title: 'Laundry card reader restored',
+    date: new Date(2025, 11, 22)
+  },
+  {
+    title: 'Desk lamp repair started',
+    date: new Date(2025, 11, 21)
+  }
+];
+
+const hasEvent = (day: number) => {
+  return maintenanceEvents.some(event =>
+    event.date.getDate() === day &&
+    event.date.getMonth() === month &&
+    event.date.getFullYear() === year
+  );
+};
+
+const selectedEvent = maintenanceEvents.find(event =>
+  selectedDate !== null &&
+  event.date.getDate() === selectedDate.getDate() &&
+  event.date.getMonth() === selectedDate.getMonth() &&
+  event.date.getFullYear() === selectedDate.getFullYear()
+);
 
 
   return (
@@ -273,13 +302,16 @@ const isToday = (day: number) => {
       month === selectedDate.getMonth() &&
       year === selectedDate.getFullYear();
 
+      
+
     return (
       <span
         key={index}
         className={`
-          ${day !== null && isToday(day) ? 'today' : ''}
-          ${isSelected ? 'selected-day' : ''}
-        `}
+  ${day !== null && isToday(day) ? 'today' : ''}
+  ${isSelected ? 'selected-day' : ''}
+  ${day !== null && hasEvent(day) ? 'has-event' : ''}
+`}
         onClick={() => {
           if (day !== null) {
             setSelectedDate(new Date(year, month, day));
@@ -299,6 +331,13 @@ const isToday = (day: number) => {
       year: 'numeric'
     })}
   </p>
+  
+)
+}
+{selectedEvent && (
+  <div className="selected-event">
+    <strong>{selectedEvent.title}</strong>
+  </div>
 )}
 
 </div>
