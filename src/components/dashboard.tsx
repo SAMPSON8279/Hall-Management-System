@@ -62,6 +62,7 @@ export function Dashboard() {
   const [currentDate, setCurrentDate] = useState(
   new Date(2025, 8, 1)
 );
+const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 const year = currentDate.getFullYear();
 const month = currentDate.getMonth();
 
@@ -87,6 +88,18 @@ const goToPreviousMonth = () => {
 const goToNextMonth = () => {
   setCurrentDate(new Date(year, month + 1, 1));
 };
+
+const today = new Date();
+
+const isToday = (day: number) => {
+  return (
+    day === today.getDate() &&
+    month === today.getMonth() &&
+    year === today.getFullYear()
+  );
+};
+
+
 
   return (
     <div className="dashboard">
@@ -247,22 +260,47 @@ const goToNextMonth = () => {
     ))}
   </div>
 
-  <div className="calendar-days">
-    {calendarDays.map((day, index) => (
+
+
+
+
+<div className="calendar-days">
+  {calendarDays.map((day, index) => {
+    const isSelected =
+      day !== null &&
+      selectedDate !== null &&
+      day === selectedDate.getDate() &&
+      month === selectedDate.getMonth() &&
+      year === selectedDate.getFullYear();
+
+    return (
       <span
         key={index}
-        className={
-          year === 2025 &&
-          month === 8 &&
-          (day === 9 || day === 13)
-            ? 'selected-day'
-            : ''
-        }
+        className={`
+          ${day !== null && isToday(day) ? 'today' : ''}
+          ${isSelected ? 'selected-day' : ''}
+        `}
+        onClick={() => {
+          if (day !== null) {
+            setSelectedDate(new Date(year, month, day));
+          }
+        }}
       >
         {day}
       </span>
-    ))}
-  </div>
+    );
+  })}
+</div>
+{selectedDate && (
+  <p className="selected-date">
+    Selected date: {selectedDate.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    })}
+  </p>
+)}
+
 </div>
 
       </section>

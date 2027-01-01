@@ -326,3 +326,30 @@
   cursor: pointer;
 }
   
+.calendar-days .today {
+  background: #604b82;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 50%;
+}
+.calendar-days span {
+  cursor: pointer;
+}
+
+.calendar-days span:hover:not(:empty) {
+  background: #eee8f8;
+  color: #604b82;
+}
+
+.calendar-days .selected-day {
+  background: #604b82;
+  color: white;
+  font-weight: 600;
+}
+
+.selected-date {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #604b82;
+  font-weight: 600;
+}
